@@ -31,13 +31,61 @@
   <%- include('partials/navbar') %>
 
   <main>
+   <section class="py-20 bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+      Aktivitas Seru Bersama Cheguide
+    </h2>
+
+    <div class="relative">
+      <!-- Prev -->
+      <button id="prevBtn"
+        class="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 bg-white shadow-lg w-12 h-12 rounded-full items-center justify-center">
+        ‹
+      </button>
+
+      <!-- Track -->
+      <div id="carousel"
+        class="flex gap-6 transition-transform duration-500 ease-out touch-pan-x">
+
+        <!-- CARD -->
+        <div class="carousel-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYdegKu0S8BLADKA0D34IuLphlPgUQ3dRXkw&s" alt="" />
+        </div>
+        <div class="carousel-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYdegKu0S8BLADKA0D34IuLphlPgUQ3dRXkw&s" alt="" />
+        </div>
+        <div class="carousel-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYdegKu0S8BLADKA0D34IuLphlPgUQ3dRXkw&s" alt="" />
+        </div>
+        <div class="carousel-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYdegKu0S8BLADKA0D34IuLphlPgUQ3dRXkw&s" alt="" />
+        </div>
+        <div class="carousel-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYdegKu0S8BLADKA0D34IuLphlPgUQ3dRXkw&s" alt="" />
+        </div>
+
+      </div>
+
+      <!-- Next -->
+      <button id="nextBtn"
+        class="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 bg-white shadow-lg w-12 h-12 rounded-full items-center justify-center">
+        ›
+      </button>
+    </div>
+  </div>
+</section>
+
+
+
+
     <section id="beranda" class="hero-section pt-20 pb-16 md:py-32 bg-gradient-to-br from-cheguide-green to-cheguide-blue relative overflow-hidden">
       <div class="absolute inset-0 opacity-10 bg-hero-pattern"></div>
       <div class="container mx-auto px-4 relative z-10">
         <div class="grid md:grid-cols-2 gap-8 items-center">
           <div class="text-white">
             <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
-               Percayakan Kegiatan Outing/Event Anda Pada Cheguiede
+               Percayakan Kegiatan Outing dan Event Anda Pada Cheguide
             </h1>
             <p class="text-xl md:text-2xl mb-6 opacity-90">
               Provider resmi wisata outdoor, rafting Cisadane, dan outing perusahaan dengan standar keselamatan tinggi.

@@ -180,3 +180,45 @@ function handleHeroSwipe() {
   if (diff < 0) showNextHeroSlide();
   else showPrevHeroSlide();
 }
+
+const track = document.getElementById("carousel");
+const cards = document.querySelectorAll(".carousel-card");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+let index = 0;
+let startX = 0;
+
+function updateCarousel() {
+  const cardWidth = cards[0].offsetWidth + 24;
+  track.style.transform = `translateX(${-index * cardWidth}px)`;
+
+  cards.forEach((card, i) => {
+    card.classList.toggle("active", i === index);
+  });
+}
+
+nextBtn?.addEventListener("click", () => {
+  if (index < cards.length - 1) index++;
+  updateCarousel();
+});
+
+prevBtn?.addEventListener("click", () => {
+  if (index > 0) index--;
+  updateCarousel();
+});
+
+/* Swipe Mobile */
+track.addEventListener("touchstart", e => {
+  startX = e.touches[0].clientX;
+});
+
+track.addEventListener("touchend", e => {
+  const diff = startX - e.changedTouches[0].clientX;
+  if (diff > 50 && index < cards.length - 1) index++;
+  if (diff < -50 && index > 0) index--;
+  updateCarousel();
+});
+
+/* Init */
+updateCarousel();
