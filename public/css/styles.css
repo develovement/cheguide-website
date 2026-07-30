@@ -42,33 +42,98 @@ body {
   }
 }
 
-.carousel-card {
-  flex-shrink: 0;
-  width: 85vw;
-  height: 420px;
-  border-radius: 28px;
+.coverflow-section {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   overflow: hidden;
-  transition: all 0.4s ease;
+  padding: 80px 0;
+  margin-top: 60px;
+  
 }
 
-.carousel-card img {
+.coverflow {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cover-item {
+  position: absolute;
+  width: 220px;
+  height: 300px;
+  border-radius: 24px;
+  overflow: hidden;
+  transition: 0.6s ease;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+}
+
+.cover-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* Desktop */
-@media (min-width: 768px) {
-  .carousel-card {
-    width: 320px;
-    height: 420px;
-    opacity: 0.5;
-    transform: scale(0.9);
-  }
-
-  .carousel-card.active {
-    opacity: 1;
-    transform: scale(1.15);
-  }
+/* CENTER */
+.cover-item.active {
+  transform: translateX(0) scale(1.2);
+  opacity: 1;
+  z-index: 5;
+  filter: blur(0);
 }
 
+/* LEFT */
+.cover-item.prev {
+  transform: translateX(-260px) scale(0.8) rotateY(20deg);
+  opacity: 0.4;
+  filter: blur(2px);
+  z-index: 2;
+}
+
+/* RIGHT */
+.cover-item.next {
+  transform: translateX(260px) scale(0.8) rotateY(-20deg);
+  opacity: 0.4;
+  filter: blur(2px);
+  z-index: 2;
+}
+
+/* FAR LEFT & RIGHT */
+.cover-item.far {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+/* BUTTON */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 10px 20px rgba(0,0,0,.2);
+}
+
+.nav-btn.left { left: 20px; }
+.nav-btn.right { right: 20px; }
+
+/* IMPORTANT: Mobile tetap sama */
+@media (max-width: 768px) {
+  .cover-item {
+    width: 200px;
+    height: 280px;
+  }
+}

@@ -31,49 +31,35 @@
   <%- include('partials/navbar') %>
 
   <main>
-   <section class="py-20 bg-white overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4">
-    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
-      Aktivitas Seru Bersama Cheguide
-    </h2>
+   <section class="coverflow-section">
+    <div
+  <h2></h2>
 
-    <div class="relative">
-      <!-- Prev -->
-      <button id="prevBtn"
-        class="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 bg-white shadow-lg w-12 h-12 rounded-full items-center justify-center">
-        ‹
-      </button>
+  <div class="coverflow-container">
+    <button class="nav-btn left" onclick="prevSlide()">‹</button>
 
-      <!-- Track -->
-      <div id="carousel"
-        class="flex gap-6 transition-transform duration-500 ease-out touch-pan-x">
-
-        <!-- CARD -->
-        <div class="carousel-card">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYdegKu0S8BLADKA0D34IuLphlPgUQ3dRXkw&s" alt="" />
-        </div>
-        <div class="carousel-card">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYdegKu0S8BLADKA0D34IuLphlPgUQ3dRXkw&s" alt="" />
-        </div>
-        <div class="carousel-card">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYdegKu0S8BLADKA0D34IuLphlPgUQ3dRXkw&s" alt="" />
-        </div>
-        <div class="carousel-card">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYdegKu0S8BLADKA0D34IuLphlPgUQ3dRXkw&s" alt="" />
-        </div>
-        <div class="carousel-card">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYdegKu0S8BLADKA0D34IuLphlPgUQ3dRXkw&s" alt="" />
-        </div>
-
-      </div>
-
-      <!-- Next -->
-      <button id="nextBtn"
-        class="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 bg-white shadow-lg w-12 h-12 rounded-full items-center justify-center">
-        ›
-      </button>
+    <div class="coverflow" id="coverflow">
+      <div class="cover-item"><img src="/img/1.PNG"></div>
+      <div class="cover-item"><img src="/img/2.PNG"></div>
+      <div class="cover-item"><img src="/img/3.PNG"></div>
+      <div class="cover-item"><img src="/img/4.PNG"></div>
+      <div class="cover-item"><img src="/img/5.PNG"></div>
+      <div class="cover-item"><img src="/img/6.PNG"></div>
+      <div class="cover-item"><img src="/img/7.PNG"></div>
+      <div class="cover-item"><img src="/img/8.PNG"></div>
+      <div class="cover-item"><img src="/img/9.PNG"></div>
+      <div class="cover-item"><img src="/img/10.PNG"></div>
+      <div class="cover-item"><img src="/img/11.PNG"></div>
+      <div class="cover-item"><img src="/img/12.PNG"></div>
+      <div class="cover-item"><img src="/img/13.PNG"></div>
+      <div class="cover-item"><img src="/img/14.PNG"></div>      
     </div>
+
+    <button class="nav-btn right" onclick="nextSlide()">›</button>
   </div>
+  
+</div>
+  </section>
 </section>
 
 

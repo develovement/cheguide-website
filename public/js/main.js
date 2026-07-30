@@ -181,44 +181,30 @@ function handleHeroSwipe() {
   else showPrevHeroSlide();
 }
 
-const track = document.getElementById("carousel");
-const cards = document.querySelectorAll(".carousel-card");
-const prevBtn = document.getElementById("prevBtn");
-const nextBtn = document.getElementById("nextBtn");
 
-let index = 0;
-let startX = 0;
 
-function updateCarousel() {
-  const cardWidth = cards[0].offsetWidth + 24;
-  track.style.transform = `translateX(${-index * cardWidth}px)`;
+let current = 0;
+const items = document.querySelectorAll(".cover-item");
 
-  cards.forEach((card, i) => {
-    card.classList.toggle("active", i === index);
+function updateCoverflow() {
+  items.forEach((item, i) => {
+    item.classList.remove("active","prev","next","far");
+
+    if (i === current) item.classList.add("active");
+    else if (i === current - 1) item.classList.add("prev");
+    else if (i === current + 1) item.classList.add("next");
+    else item.classList.add("far");
   });
 }
 
-nextBtn?.addEventListener("click", () => {
-  if (index < cards.length - 1) index++;
-  updateCarousel();
-});
+function nextSlide() {
+  current = (current + 1) % items.length;
+  updateCoverflow();
+}
 
-prevBtn?.addEventListener("click", () => {
-  if (index > 0) index--;
-  updateCarousel();
-});
+function prevSlide() {
+  current = (current - 1 + items.length) % items.length;
+  updateCoverflow();
+}
 
-/* Swipe Mobile */
-track.addEventListener("touchstart", e => {
-  startX = e.touches[0].clientX;
-});
-
-track.addEventListener("touchend", e => {
-  const diff = startX - e.changedTouches[0].clientX;
-  if (diff > 50 && index < cards.length - 1) index++;
-  if (diff < -50 && index > 0) index--;
-  updateCarousel();
-});
-
-/* Init */
-updateCarousel();
+updateCoverflow();
