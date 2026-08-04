@@ -7,7 +7,12 @@ const PORT = process.env.PORT || 3000;
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-app.use(express.static(path.join(__dirname, 'public')));
+// Serve static files with 1-year Cache-Control headers
+const ONE_YEAR = 31536000000; // milliseconds
+app.use(express.static(path.join(__dirname, 'public'), {
+  maxAge: ONE_YEAR,
+  immutable: true
+}));
 
 app.get('/', (req, res) => {
   res.render('index', {

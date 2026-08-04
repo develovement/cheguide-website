@@ -186,14 +186,33 @@ function handleHeroSwipe() {
 let current = 0;
 const items = document.querySelectorAll(".cover-item");
 
+function lazyLoadCarouselImage(item) {
+  const img = item.querySelector('img');
+  if (img && img.dataset.src) {
+    img.src = img.dataset.src;
+    img.removeAttribute('data-src');
+  }
+}
+
 function updateCoverflow() {
+  const prevIdx = (current - 1 + items.length) % items.length;
+  const nextIdx = (current + 1) % items.length;
+
   items.forEach((item, i) => {
     item.classList.remove("active","prev","next","far");
 
-    if (i === current) item.classList.add("active");
-    else if (i === current - 1) item.classList.add("prev");
-    else if (i === current + 1) item.classList.add("next");
-    else item.classList.add("far");
+    if (i === current) {
+      item.classList.add("active");
+      lazyLoadCarouselImage(item);
+    } else if (i === prevIdx) {
+      item.classList.add("prev");
+      lazyLoadCarouselImage(item);
+    } else if (i === nextIdx) {
+      item.classList.add("next");
+      lazyLoadCarouselImage(item);
+    } else {
+      item.classList.add("far");
+    }
   });
 }
 
